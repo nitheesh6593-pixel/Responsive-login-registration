@@ -97,12 +97,11 @@ authForm.addEventListener('submit', (event) => {
     return;
   }
 
-  // Demo only: connect this form to your authentication backend before production use.
-  formMessage.textContent = currentMode === 'signup'
-    ? 'Looks good! Connect an authentication service to create the account.'
-    : 'Details validated! Connect an authentication service to sign in.';
-  authForm.reset();
-  $('#remember').checked = true;
+  // Demo flow: validate locally, then open the dashboard.
+  // Connect a secure authentication provider before using real accounts.
+  const displayName = currentMode === 'signup' ? name : (email.split('@')[0] || 'there');
+  try { sessionStorage.setItem('northstar-user', JSON.stringify({ name: displayName, email })); } catch (_) {}
+  window.location.href = 'dashboard.html';
 });
 
 $('#forgotLink').addEventListener('click', () => {
