@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A responsive login and registration experience." />
+  <title>Northstar — Welcome back</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Northstar home">
+        <span class="brand-mark">N</span><span>northstar<span class="brand-dot">.</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#features">Why Northstar</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch color theme" title="Switch theme">
+          <span class="theme-icon" id="themeIcon">☾</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="home">
+      <section class="auth-layout" aria-label="Account access">
+        <div class="welcome-panel" id="features">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT CHAPTER STARTS HERE</div>
+          <h1>Make room for<br><span>what's next.</span></h1>
+          <p class="welcome-copy">A calmer, clearer way to stay focused on the things that move you forward.</p>
+          <div class="benefits">
+            <div class="benefit"><span class="benefit-icon">✦</span><div><strong>Everything in one place</strong><small>Your work, your goals, your momentum.</small></div></div>
+            <div class="benefit"><span class="benefit-icon">↗</span><div><strong>Built around your flow</strong><small>A thoughtful space that works your way.</small></div></div>
+          </div>
+          <div class="quote-card">
+            <div class="quote-stars">★★★★★</div>
+            <p>“The little bit of clarity I needed to do my best work.”</p>
+            <div class="quote-person"><span class="avatar">JL</span><span><strong>Jordan Lee</strong><small>Independent creator</small></span></div>
+          </div>
+          <div class="decor decor-one"></div><div class="decor decor-two"></div>
+        </div>
+
+        <div class="form-panel">
+          <div class="form-wrap">
+            <div class="mobile-brand"><span class="brand-mark">N</span> northstar<span class="brand-dot">.</span></div>
+            <div class="form-heading">
+              <div class="form-kicker" id="formKicker">WELCOME BACK</div>
+              <h2 id="formTitle">Sign in to your space</h2>
+              <p id="formSubtitle">New around here? <button class="text-button" id="switchToSignup">Create an account</button></p>
+            </div>
+
+            <div class="tabs" role="tablist" aria-label="Account form">
+              <button class="tab active" id="loginTab" role="tab" aria-selected="true">Sign in</button>
+              <button class="tab" id="signupTab" role="tab" aria-selected="false">Create account</button>
+            </div>
+
+            <form id="authForm" novalidate>
+              <div class="field-group hidden" id="nameGroup">
+                <label for="name">Your name</label>
+                <input id="name" name="name" type="text" placeholder="e.g. Alex Morgan" autocomplete="name" />
+                <small class="field-error" id="nameError"></small>
+              </div>
+              <div class="field-group">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+                <small class="field-error" id="emailError"></small>
+              </div>
+              <div class="field-group">
+                <div class="label-row"><label for="password">Password</label><a href="#contact" class="forgot-link" id="forgotLink">Forgot password?</a></div>
+                <div class="password-wrap">
+                  <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+                  <button class="show-password" type="button" id="togglePassword" aria-label="Show password">Show</button>
+                </div>
+                <small class="field-error" id="passwordError"></small>
+              </div>
+              <div class="form-options hidden" id="termsRow">
+                <label class="check-label"><input type="checkbox" id="terms" /> <span>I agree to the <a href="#contact">Terms</a> and <a href="#contact">Privacy Policy</a>.</span></label>
+                <small class="field-error" id="termsError"></small>
+              </div>
+              <div class="form-options" id="rememberRow">
+                <label class="check-label"><input type="checkbox" id="remember" checked /> <span>Keep me signed in</span></label>
+              </div>
+              <button class="primary-button" type="submit" id="submitButton"><span>Sign in</span><span class="button-arrow">→</span></button>
+              <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
+            </form>
+
+            <div class="separator"><span></span><small>OR CONTINUE WITH</small><span></span></div>
+            <button class="social-button" id="googleButton" type="button"><span class="google-g">G</span> Continue with Google</button>
+            <p class="secure-note"><span>⌑</span> Your information is encrypted and secure.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-strip" id="contact">
+        <div><span class="contact-kicker">NEED A HAND?</span><h3>We're happy to help.</h3><p>Send us a note and our team will get back to you.</p></div>
+        <form id="contactForm" class="contact-form" novalidate>
+          <label class="sr-only" for="contactEmail">Your email</label>
+          <input id="contactEmail" type="email" placeholder="Your email address" required />
+          <label class="sr-only" for="contactMessage">Your message</label>
+          <input id="contactMessage" type="text" placeholder="How can we help?" required />
+          <button type="submit" class="contact-submit">Send message <span>→</span></button>
+          <small id="contactStatus" role="status"></small>
+        </form>
+      </section>
+    </main>
+    <footer><span>© <span id="year"></span> Northstar Studio</span><span>Thoughtfully made for your next step.</span></footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
